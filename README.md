@@ -21,4 +21,4 @@ End-to-end spatiotemporal machine learning pipeline predicting daily ground-leve
 | **Final Hybrid Blend** | **Regularized 3-tree `v3` + `v2` 50/50 ensemble** | **`28.6374`** | **`30.2438`** |
 
 ## Data Source
-* **Competition:** [Zindi Urban Air Pollution Challenge](https://zindi.world) (Sentinel-5P TROPOMI & NOAA GFS0P25).
+* **Competition:** [Zindi Urban Air Pollution Challenge](https://zindi.world/competitions/zindiweekendz-learning-urban-air-pollution-challenge) (Sentinel-5P TROPOMI & NOAA GFS0P25).
