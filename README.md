@@ -8,17 +8,16 @@ End-to-end spatiotemporal machine learning pipeline predicting daily ground-leve
   * **Meteorological Physics:** Engineered 10m wind speed magnitude, wind angle, hygroscopic haze interactions (`temp × relative_humidity`), and pollutant stagnation ratios (`CO / wind_speed`, `NO2 / wind_speed`).
   * **Atmospheric & Geographic Proxies:** Added near-surface-to-column ratios (`tropospheric_NO2 / total_NO2`), per-city climate baselines/anomalies, satellite geometry elevation/latitude proxies (`sensor_altitude`, `solar_zenith_angle`), and 5-nearest-neighbor regional pollution context.
   * **Temporal Dynamics:** Computed within-city 1-day lags/leads and 3-day/7-day centered rolling averages to capture multi-day smog accumulation and dispersion.
-* **Regularized Multi-Model Ensembling:** Combined subsampled `HistGradientBoosting` (raw & `log1p`-transformed targets) with `ExtraTreesRegressor` using regularized blend weights—dropping a noisy `MLPRegressor` (40.23 OOF RMSE) to improve unseen test generalization.
+* **Multi-Family Gradient Boosting Ensemble:** Combined **LightGBM**, **XGBoost**, **HistGradientBoosting** (raw & `log1p`-transformed targets), and **ExtraTreesRegressor** across leak-free spatial folds—dropping a noisy `MLPRegressor` (40.23 OOF RMSE) to improve unseen test generalization.
 
 ## Validation & Leaderboard Progression (RMSE — Lower is Better)
 
 | Iteration | Features & Modeling Strategy | 5-Fold `GroupKFold` OOF RMSE | Zindi Public LB RMSE |
 | :--- | :--- | :---: | :---: |
-| **Baseline** | 74 raw features (`HistGradientBoosting`) | `32.8406` | — |
-| **v1 Spatiotemporal** | 133 features (city stats, lags/leads, wind speed) | `29.5281` | — |
-| **v2 Atmospheric Blend** | 144 features (`HGB_raw` + `HGB_log` blend) | `29.0529` | `30.2949` |
-| **v3 SLSQP Ensemble** | 147 features + 5-model SLSQP blend (incl. MLP) | `28.5779` | `30.3296` |
-| **Final Hybrid Blend** | **Regularized 3-tree `v3` + `v2` 50/50 ensemble** | **`28.6374`** | **`30.2438`** |
+| **01_Baseline** | 74 raw features (`HistGradientBoosting`) | `32.8406` | — |
+| **02_Spatiotemporal** | 133 features (city stats, lags/leads, wind speed) | `29.5281` | — |
+| **03_Ensemble_v2 (Best LB)** | **144 features (`LGBM` + `XGB` + `HGB` raw & log blend)** | **`28.6275`** | **`30.0730`** |
+| **04_Hybrid_v2+v3 (Best CV)** | **147 features (`LGBM` + `XGB` + `HGB` + `ExtraTrees`)** | **`28.5039`** | **`30.0910`** |
 
 ## Data Source
 * **Competition:** [Zindi Urban Air Pollution Challenge](https://zindi.world/competitions/zindiweekendz-learning-urban-air-pollution-challenge) (Sentinel-5P TROPOMI & NOAA GFS0P25).
